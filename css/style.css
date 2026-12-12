@@ -2735,3 +2735,57 @@ body.dark .header-description{color:#d7e0eb}
 .maintenance-card>i{font-size:38px;color:#65d99b}
 .maintenance-card h1{font-size:22px;margin:18px 0 10px}
 .maintenance-card p{color:#b5c9bd;font-size:14px;line-height:2;margin:0}
+
+/* Mobile spacing and compact square header menu */
+@media (max-width: 700px) {
+    html,
+    body {
+        min-height: 100%;
+        height: 100%;
+    }
+
+    .app-container {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+    }
+
+    .main-content {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+    }
+
+    .top-header {
+        margin-top: max(14px, calc(env(safe-area-inset-top) + 8px));
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+
+    #chatPage {
+        min-height: 0;
+    }
+
+    .chat-area {
+        min-height: 0;
+        padding-top: 12px;
+        padding-bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
+    }
+
+    .input-container {
+        margin-bottom: 0;
+    }
+
+    .header-more {
+        box-sizing: border-box;
+        display: inline-grid;
+        place-items: center;
+        flex: 0 0 40px;
+        width: 40px;
+        min-width: 40px;
+        height: 40px;
+        padding: 0;
+        line-height: 1;
+        aspect-ratio: 1 / 1;
+    }
+}
