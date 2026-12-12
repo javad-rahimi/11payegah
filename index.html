@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>۱۱ پایگاه | دستیار کلاس</title>
+
+    <link rel="icon" type="image/png" href="https://gustren.ir/images/Picsart_26-12-12_13-19-36-233.png">
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="background-grid"></div>
+<div class="maintenance-screen hidden" id="maintenanceScreen" role="alert">
+  <div class="maintenance-card"><i class="fa-solid fa-screwdriver-wrench"></i><h1>سایت در حال تعمیر است</h1><p>برای بهبود خدمات، دسترسی به سایت موقتاً محدود شده است.</p></div>
+</div>
+
+<!-- NAME GATE -->
+
+<div class="name-gate" id="nameGate">
+
+    <div class="name-card">
+
+        <span class="name-label">WELCOME TO 11 PAYGAH</span>
+
+        <h2>به ۱۱ پایگاه خوش اومدی! 👋</h2>
+
+        <p>برای شروع، اسمت رو وارد کن.</p>
+
+        <input
+            type="text"
+            id="visitorName"
+            placeholder="نام و نام خانوادگی"
+            maxlength="40"
+            autocomplete="name"
+        >
+
+        <button id="startChat">
+            شروع گفتگو
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <small></small>
+
+    </div>
+
+</div>
+
+
+<!-- APPLICATION -->
+
+<div class="app-container">
+
+    <!-- FLOATING SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon"><img src="https://gustren.ir/images/Picsart_26-12-12_13-19-36-233.png" alt="۱۱ پایگاه"></div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <button class="menu-item active" data-page="chat">
+                <i class="fa-regular fa-comment-dots"></i>
+                <span>گفتگو</span>
+            </button>
+
+            <button class="menu-item" data-page="files">
+                <i class="fa-regular fa-folder-open"></i>
+                <span>فایل‌ها</span>
+            </button>
+
+            <button class="menu-item" data-page="share">
+                <i class="fa-solid fa-share-nodes"></i>
+                <span>اشتراک‌گذاری</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button class="menu-item" id="themeToggle">
+                <i class="fa-regular fa-moon"></i>
+                <span>تغییر پوسته</span>
+            </button>
+
+            <div class="sidebar-divider"></div>
+
+            <div class="sidebar-user">
+
+                <div class="user-avatar" id="userAvatar">؟</div>
+
+                <div class="user-info">
+                    <strong id="sidebarUserName">کاربر</strong>
+                    <small>عضو کلاس</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div class="header-info">
+
+                <div>
+                    <h1 id="headerTitle">۱۱ پایگاه</h1>
+
+                    <p class="header-description" id="headerDescription">پرسش و پاسخ درباره اطلاعات و برنامه‌های کلاس</p>
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT MENU -->
+
+            <div class="header-menu-wrapper">
+
+                <button class="header-more" id="headerMore">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </button>
+
+                <div class="contact-popup" id="contactPopup">
+
+                    <div class="contact-popup-title">
+                        <i class="fa-solid fa-headset"></i>
+                        ارتباط با ما
+                    </div>
+
+                    <button class="contact-number" data-phone="09134448975">
+
+                        <div class="contact-number-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+
+                        <div>
+                            <strong>09134448975</strong>
+                            <small>برای کپی کلیک کنید</small>
+                        </div>
+
+                        <i class="fa-regular fa-copy copy-icon"></i>
+
+                    </button>
+
+                    <button class="contact-number" data-phone="09926186347">
+
+                        <div class="contact-number-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+
+                        <div>
+                            <strong>09926186347</strong>
+                            <small>برای کپی کلیک کنید</small>
+                        </div>
+
+                        <i class="fa-regular fa-copy copy-icon"></i>
+
+                    </button>
+
+
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CHAT PAGE -->
+
+        <section class="page active" id="chatPage">
+
+            <div class="chat-area">
+
+                <div class="welcome-section" id="welcomeSection">
+
+                    <span class="welcome-label">11 PAYGAH ASSISTANT</span>
+
+                    <h2>
+                        سلام <span id="welcomeName">دوست من</span>! 👋
+                    </h2>
+
+                    <p>
+                        اینجا می‌تونی از آخرین اطلاعات کلاس،
+                        تکالیف و برنامه درسی مطلع بشی.
+                    </p>
+
+                </div>
+
+
+                <!-- SUGGESTIONS -->
+
+                <div class="suggestions" id="suggestions">
+
+                    <button class="suggestion-card" data-message="/homework">
+
+                        <div class="suggestion-icon green">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+
+                        <div>
+                            <strong>تکالیف کلاس</strong>
+                            <small>مشاهده تکالیف ثبت‌شده</small>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-left card-arrow"></i>
+
+                    </button>
+
+
+                    <button class="suggestion-card" data-message="/exam">
+
+                        <div class="suggestion-icon orange">
+                            <i class="fa-solid fa-file-circle-check"></i>
+                        </div>
+
+                        <div>
+                            <strong>امتحانات</strong>
+                            <small>بررسی امتحانات آینده</small>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-left card-arrow"></i>
+
+                    </button>
+
+
+                    <button class="suggestion-card" data-message="/schedule">
+
+                        <div class="suggestion-icon blue">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+
+                        <div>
+                            <strong>برنامه هفتگی</strong>
+                            <small>بررسی برنامه کلاس</small>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-left card-arrow"></i>
+
+                    </button>
+
+
+                    <button class="suggestion-card" data-message="/help">
+
+                        <div class="suggestion-icon purple">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+
+                        <div>
+                            <strong>راهنمای دستورات</strong>
+                            <small>آشنایی با امکانات</small>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-left card-arrow"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- MESSAGES -->
+
+                <div class="messages" id="messages"></div>
+
+
+                <!-- INPUT -->
+
+                <div class="input-container">
+
+                    <div class="command-popup" id="commandPopup">
+
+                        <div class="popup-title">
+                            دستورات پیشنهادی
+                        </div>
+
+                        <div id="commandList"></div>
+
+                    </div>
+
+                    <div class="message-compose-row">
+                        <textarea id="messageInput" placeholder="پیامت رو اینجا بنویس..." rows="1"></textarea>
+                        <button id="sendButton" aria-label="ارسال پیام"><i class="fa-solid fa-arrow-up"></i></button>
+                    </div>
+                    <div class="input-bottom"><span>برای مشاهده دستورات از / استفاده کن</span></div>
+
+                </div>
+
+
+
+
+            </div>
+
+        </section>
+
+
+        <!-- FILES PAGE -->
+
+        <section class="page" id="filesPage">
+
+            <div class="files-page-content">
+                <div class="files-heading">
+                    <div>
+                        <span class="welcome-label">11 PAYGAH LIBRARY</span>
+                        <h2>فایل‌های کلاس</h2>
+                        <p>جزوه‌ها و منابعی که مدیر کلاس به اشتراک گذاشته است.</p>
+                    </div>
+                    <div class="files-heading-icon"><i class="fa-solid fa-folder-open"></i></div>
+                </div>
+                <div class="files-list" id="classFilesList">
+                    <div class="files-loading"><i class="fa-solid fa-circle-notch fa-spin"></i><span>در حال دریافت فایل‌ها...</span></div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- SHARE PAGE -->
+
+        <section class="page" id="sharePage">
+
+            <div class="share-card">
+
+                <div class="share-icon">
+                    <i class="fa-solid fa-share-nodes"></i>
+                </div>
+
+                <span class="welcome-label">SHARE 11 PAYGAH</span>
+
+                <h2>کلاس ما رو معرفی کن! 💚</h2>
+
+                <p>
+                    این سایت رو با دوستان و هم‌کلاسی‌هات به اشتراک بذار
+                    تا اون‌ها هم از امکاناتش استفاده کنن.
+                </p>
+
+                <div class="share-link">
+
+                    <input type="text" id="shareLink" readonly>
+
+                    <button id="copyShare">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+
+                </div>
+
+                <button class="share-button" id="shareButton">
+                    <i class="fa-solid fa-share"></i>
+                    اشتراک‌گذاری سایت
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="js/supabase.js"></script>
+<script src="js/commands.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
