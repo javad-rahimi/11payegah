@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07130e">
+  <title>مدیریت ۱۱ پایگاه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="icon" type="image/png" href="https://gustren.ir/images/Picsart_26-12-12_13-19-36-233.png">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+
+  <section class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <div class="login-mark"><img src="https://gustren.ir/images/Picsart_26-12-12_13-19-36-233.png" alt="نماد ۱۱ پایگاه"></div>
+      <span class="eyebrow">11 PAYGAH CONTROL CENTER</span>
+      <h1>ورود مدیر</h1>
+      <p>برای دسترسی به بخش مدیریت، وارد حساب مدیر شو.</p>
+      <label for="adminUsername">نام کاربری</label>
+      <div class="input-wrap"><i class="fa-regular fa-user"></i><input id="adminUsername" autocomplete="username" placeholder="نام کاربری مدیر" required maxlength="60"></div>
+      <label for="adminPassword">رمز عبور</label>
+      <div class="input-wrap"><i class="fa-solid fa-lock"></i><input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز عبور" required><button class="reveal" type="button" id="togglePassword" aria-label="نمایش رمز"><i class="fa-regular fa-eye"></i></button></div>
+      <button class="primary-button login-submit" type="submit"><span>ورود به پنل</span><i class="fa-solid fa-arrow-left"></i></button>
+      <div class="form-message" id="loginMessage" role="status"></div>
+      <a class="back-link" href="index.html"><i class="fa-solid fa-arrow-right"></i> بازگشت به ۱۱ پایگاه</a>
+    </form>
+  </section>
+
+  <div class="admin-shell hidden" id="adminShell">
+    <aside class="admin-sidebar">
+      <a class="brand" href="admin.html"><span class="brand-icon"><img src="https://gustren.ir/images/Picsart_26-12-12_13-19-36-233.png" alt="۱۱ پایگاه"></span><span><b>۱۱ پایگاه</b><small>مدیریت پایگاه</small></span></a>
+      <div class="side-caption">فضای مدیریت</div>
+      <nav class="admin-nav">
+        <button class="nav-item active" data-view="dashboard"><i class="fa-solid fa-chart-pie"></i><span>داشبورد</span></button>
+        <button class="nav-item" data-view="files"><i class="fa-regular fa-folder-open"></i><span>مدیریت فایل‌ها</span><b class="nav-count" id="fileNavCount">0</b></button>
+        <button class="nav-item" data-view="knowledge"><i class="fa-solid fa-database"></i><span>پایگاه دانش</span><b class="nav-count" id="knowledgeNavCount">0</b></button>
+        <button class="nav-item" data-view="feedback"><i class="fa-regular fa-thumbs-up"></i><span>بازخورد کاربران</span><b class="nav-count" id="feedbackNavCount">0</b></button>
+      </nav>
+      <div class="sidebar-note"><i class="fa-solid fa-shield-halved"></i><span>اتصال امن به Supabase<br>دسترسی بر اساس حساب مدیر</span></div>
+      <button class="logout-button" id="logoutButton"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>خروج از حساب</span></button>
+    </aside>
+
+    <main class="admin-main">
+      <header class="topbar">
+        <div><span class="eyebrow">11 PAYGAH / ADMIN</span><h1 id="pageTitle">داشبورد</h1></div>
+        <div class="topbar-user"><span class="online-dot"></span><span>مدیر سیستم</span><div class="avatar">M</div></div>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="welcome-panel"><div><span class="eyebrow">CONTROL CENTER</span><h2>خوش اومدی 👋</h2><p>محتوا، فایل‌ها و بازخوردهای کاربران ۱۱ پایگاه رو از اینجا مدیریت کن.</p></div><div class="welcome-art"><img src="https://gustren.ir/images/Picsart_26-12-12_13-19-36-233.png" alt="۱۱ پایگاه"><span></span></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon green"><i class="fa-regular fa-folder-open"></i></div><span>فایل‌های منتشرشده</span><strong id="statFiles">—</strong><small>در بخش فایل‌های کلاس</small></article>
+          <article class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-database"></i></div><span>مطالب پایگاه دانش</span><strong id="statKnowledge">—</strong><small>اطلاعات در دسترس دستیار هوشمند</small></article>
+          <article class="stat-card"><div class="stat-icon violet"><i class="fa-regular fa-thumbs-up"></i></div><span>بازخوردهای کاربران</span><strong id="statFeedback">—</strong><small>لایک و دیس‌لایک پیام‌ها</small></article>
+          <article class="stat-card"><div class="stat-icon violet"><i class="fa-solid fa-shield-halved"></i></div><span>وضعیت پنل</span><strong class="status-ready">فعال</strong><small>احراز هویت برقرار است</small></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">QUICK ACTIONS</span><h2>دسترسی سریع</h2></div></div>
+        <button class="quick-card" data-open-view="files"><span class="quick-icon"><i class="fa-solid fa-link"></i></span><span><b>ثبت لینک فایل جدید</b><small>ثبت لینک مستقیم فایل‌های میزبانی‌شده</small></span><i class="fa-solid fa-arrow-left quick-arrow"></i></button>
+        <section class="editor-panel maintenance-admin-panel">
+          <div class="editor-heading"><div><h3>حالت تعمیر سایت</h3><p>با فعال‌سازی، سایت برای همه بسته می‌شود؛ حساب کاربری mmdmd999 همچنان دسترسی خواهد داشت.</p></div><span class="maintenance-state" id="maintenanceState">در حال بررسی...</span></div>
+          <label class="maintenance-toggle-row"><input type="checkbox" id="maintenanceToggle"><span>فعال‌سازی حالت تعمیر</span></label>
+          <label class="maintenance-message-label">پیام نمایش‌داده‌شده به کاربران<input id="maintenanceMessage" maxlength="240" value="برای بهبود خدمات، دسترسی به سایت موقتاً محدود شده است."></label>
+          <div class="editor-footer"><span class="muted">تغییرات بلافاصله روی سایت اعمال می‌شود.</span><button class="primary-button" type="button" id="saveMaintenance"><i class="fa-solid fa-floppy-disk"></i> ذخیره وضعیت</button></div>
+        </section>
+      </section>
+
+      <section class="view" id="filesView">
+        <div class="section-intro"><div><span class="eyebrow">EXTERNAL FILE LINKS</span><h2>مدیریت فایل‌ها</h2><p>فایل را در سایت میزبان منتشر کن و لینک مستقیمش را اینجا ثبت کن. هیچ فایلی در این پنل آپلود نمی‌شود.</p></div><button class="primary-button" id="showFileForm"><i class="fa-solid fa-plus"></i> ثبت لینک فایل</button></div>
+        <form class="editor-panel hidden" id="fileForm">
+          <div class="editor-heading"><div><h3 id="fileFormTitle">ثبت فایل جدید</h3><p>عنوان، نام فایل و لینک مستقیم را وارد کن.</p></div><button type="button" class="icon-button" id="closeFileForm" aria-label="بستن"><i class="fa-solid fa-xmark"></i></button></div>
+          <input type="hidden" id="fileId">
+          <div class="editor-fields">
+            <label>موضوع یا عنوان فایل<input id="fileSubject" required maxlength="120" placeholder="مثلاً جزوه فصل اول"></label>
+            <label>نام فایل همراه پسوند<input id="fileName" required maxlength="180" placeholder="مثلاً chapter-1.pdf"></label>
+            <label class="wide">لینک مستقیم فایل<input id="fileUrl" type="url" required placeholder="https://example.com/files/chapter-1.pdf" dir="ltr"></label>
+          </div>
+          <div class="editor-footer"><span class="muted">لینک باید عمومی و قابل دسترسی باشد.</span><button class="primary-button" type="submit" id="saveFile"><i class="fa-solid fa-floppy-disk"></i> ذخیره لینک</button></div>
+        </form>
+        <div class="files-toolbar"><div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="fileSearch" type="search" placeholder="جست‌وجو در موضوع یا نام فایل..."></div><span id="filesTotal">در حال دریافت...</span></div>
+        <div class="admin-files-list" id="adminFilesList"><div class="loading-state"><i class="fa-solid fa-circle-notch fa-spin"></i> در حال دریافت فایل‌ها...</div></div>
+      </section>
+
+      <section class="view" id="knowledgeView">
+        <div class="section-intro"><div><span class="eyebrow">11 PAYGAH KNOWLEDGE BASE</span><h2>پایگاه دانش</h2><p>هر اطلاعاتی که اینجا ثبت کنی، در اختیار دستیار هوشمند ۱۱ پایگاه قرار می‌گیرد.</p></div><button class="primary-button" id="showKnowledgeForm"><i class="fa-solid fa-plus"></i> افزودن مطلب</button></div>
+        <form class="editor-panel hidden" id="knowledgeForm">
+          <div class="editor-heading"><div><h3 id="knowledgeFormTitle">ثبت مطلب جدید</h3><p>اطلاعات را دقیق و کامل بنویس تا دستیار بتواند درست پاسخ بدهد.</p></div><button type="button" class="icon-button" id="closeKnowledgeForm" aria-label="بستن"><i class="fa-solid fa-xmark"></i></button></div>
+          <input type="hidden" id="knowledgeId">
+          <div class="editor-fields">
+            <label>عنوان مطلب<input id="knowledgeTitle" required maxlength="180" placeholder="مثلاً امتحان فصل دوم ریاضی"></label>
+            <label>دسته‌بندی<select id="knowledgeCategory"><option value="homework">تکالیف</option><option value="exam">امتحانات</option><option value="schedule">برنامه هفتگی</option><option value="announcement">اطلاعیه‌ها</option><option value="holiday">تعطیلات</option><option value="resource">منابع درسی</option><option value="general">عمومی</option><option value="custom">دسته‌بندی دلخواه</option></select></label>
+            <label id="customCategoryWrap" class="hidden">نام دسته‌بندی دلخواه<input id="customCategory" maxlength="60" placeholder="نام دسته‌بندی"></label>
+            <label class="wide">متن و جزئیات کامل<textarea id="knowledgeContent" required rows="7" maxlength="12000" placeholder="اطلاعات را با جزئیات بنویس..."></textarea></label>
+          </div>
+          <div class="editor-footer"><span class="muted">مطالب فعال در پاسخ‌گویی هوش مصنوعی استفاده می‌شوند.</span><button class="primary-button" type="submit" id="saveKnowledge"><i class="fa-solid fa-floppy-disk"></i> ذخیره مطلب</button></div>
+        </form>
+        <div class="files-toolbar"><div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="knowledgeSearch" type="search" placeholder="جست‌وجو در عنوان، دسته‌بندی یا متن..."></div><span id="knowledgeTotal">در حال دریافت...</span></div>
+        <div class="knowledge-list" id="knowledgeList"><div class="loading-state"><i class="fa-solid fa-circle-notch fa-spin"></i> در حال دریافت مطالب...</div></div>
+      </section>
+      <section class="view" id="feedbackView">
+        <div class="section-intro"><div><span class="eyebrow">USER FEEDBACK</span><h2>بازخورد کاربران</h2><p>واکنش کاربران به پیام‌ها را همراه با متن پیام و نام ثبت‌شده مشاهده کن.</p></div></div>
+        <div class="feedback-toolbar"><div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="feedbackSearch" type="search" placeholder="جست‌وجو در نام یا متن پیام..."></div><div class="feedback-filters"><button class="active" data-feedback-filter="all">همه</button><button data-feedback-filter="like">لایک‌ها</button><button data-feedback-filter="dislike">دیس‌لایک‌ها</button></div><span id="feedbackTotal">در حال دریافت...</span></div>
+        <div class="feedback-list" id="feedbackList"><div class="loading-state">در حال دریافت بازخوردها...</div></div>
+      </section>
+
+      <footer class="admin-footer"><span>11 PAYGAH ADMIN</span><span>ساخته‌شده برای مدیریت ساده‌تر کلاس <i class="fa-solid fa-heart"></i></span></footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
