@@ -3,7 +3,7 @@
   const auth = () => window.ClassroomAdminAuth;
   const db = () => window.classroomSupabase;
   const FILES = "class_files", KNOWLEDGE = "classroom_knowledge", FEEDBACK = "message_feedback";
-  let allFiles = [], allKnowledge = [], allFeedback = [];
+  let allFiles = [], allKnowledge = [], allFeedback = [], allVisitors = [];
   let feedbackFilter = "all";
   const categories = {homework:"تکالیف",exam:"امتحانات",schedule:"برنامه هفتگی",announcement:"اطلاعیه‌ها",holiday:"تعطیلات",resource:"منابع درسی",general:"عمومی"};
   function toast(message, error=false) {
@@ -23,15 +23,15 @@
   function formatDate(v) { try{return new Intl.DateTimeFormat("fa-IR",{dateStyle:"medium"}).format(new Date(v));}catch{return "";} }
   function showApp() {
     $("loginScreen").classList.add("hidden"); $("adminShell").classList.remove("hidden");
-    loadFiles(); loadKnowledge(); loadFeedback(); loadMaintenance();
+    loadFiles(); loadKnowledge(); loadFeedback(); loadMaintenance(); loadVisitors();
   }
   function showLogin() { $("adminShell").classList.add("hidden"); $("loginScreen").classList.remove("hidden"); }
   function setLoginMessage(message,error=true) { const e=$("loginMessage");e.textContent=message;e.style.color=error?"var(--danger)":"var(--green)"; }
   function openView(name) {
     document.querySelectorAll(".nav-item[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
     document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===`${name}View`));
-    $("pageTitle").textContent=({dashboard:"داشبورد",files:"مدیریت فایل‌ها",knowledge:"پایگاه دانش",feedback:"بازخورد کاربران"})[name]||"داشبورد";
-    if(name==="files") loadFiles(); if(name==="knowledge") loadKnowledge(); if(name==="feedback") loadFeedback();
+    $("pageTitle").textContent=({dashboard:"داشبورد",files:"مدیریت فایل‌ها",knowledge:"پایگاه دانش",feedback:"بازخورد کاربران",visitors:"مدیریت بازدیدکنندگان"})[name]||"داشبورد";
+    if(name==="files") loadFiles(); if(name==="knowledge") loadKnowledge(); if(name==="feedback") loadFeedback(); if(name==="visitors") loadVisitors();
   }
   function renderFiles() {
     const q=$("fileSearch").value.trim().toLocaleLowerCase();
@@ -140,6 +140,49 @@
     if(edit){const k=allKnowledge.find(x=>x.id===edit.dataset.id);if(!k)return;$("knowledgeId").value=k.id;$("knowledgeTitle").value=k.title;$("knowledgeContent").value=k.content;$("knowledgeCategory").value=categories[k.category]?k.category:"custom";$("customCategoryWrap").classList.toggle("hidden",$("knowledgeCategory").value!=="custom");$("customCategory").value=k.category_label||(!categories[k.category]?k.category:"");$("knowledgeFormTitle").textContent="ویرایش مطلب";$("knowledgeForm").classList.remove("hidden");$("knowledgeTitle").focus();}
     if(toggle){const k=allKnowledge.find(x=>x.id===toggle.dataset.id);if(!k)return;const {error}=await db().from(KNOWLEDGE).update({is_active:!k.is_active,updated_at:new Date().toISOString()}).eq("id",k.id);if(error){toast(error.message,true);return;}toast("وضعیت مطلب تغییر کرد.");loadKnowledge();}
     if(del){const k=allKnowledge.find(x=>x.id===del.dataset.id);if(!k||!confirm(`مطلب «${k.title}» حذف شود؟`))return;const {error}=await db().from(KNOWLEDGE).delete().eq("id",k.id);if(error){toast(error.message,true);return;}toast("مطلب حذف شد.");loadKnowledge();}
+  });
+
+  function renderVisitors() {
+    const q=$("visitorSearch").value.trim().toLocaleLowerCase();
+    const rows=allVisitors.filter(v=>`${v.visitor_name||""} ${v.visitor_id||""} ${v.last_ip||""} ${v.browser||""} ${v.operating_system||""} ${v.device_type||""}`.toLocaleLowerCase().includes(q));
+    $("visitorsTotal").textContent=`${rows.length} بازدیدکننده`;
+    $("visitorNavCount").textContent=allVisitors.length;
+    $("visitorList").innerHTML=rows.length?rows.map(v=>`
+      <article class="visitor-card ${v.is_suspended?"is-suspended":""}">
+        <div class="visitor-card-top"><div><strong>${escapeHTML(v.visitor_name||"بدون نام")}</strong><span class="visitor-state ${v.is_suspended?"suspended":"active"}">${v.is_suspended?"تعلیق‌شده":"فعال"}</span></div><small>${v.is_suspended?"":""}اولین بازدید: ${formatDate(v.first_seen_at)}</small></div>
+        <div class="visitor-meta-grid">
+          <span><b>شناسه:</b> <code>${escapeHTML(v.visitor_id)}</code></span>
+          <span><b>دستگاه:</b> ${escapeHTML(v.device_type||"نامشخص")}</span>
+          <span><b>سیستم‌عامل:</b> ${escapeHTML(v.operating_system||"نامشخص")}</span>
+          <span><b>مرورگر:</b> ${escapeHTML(v.browser||"نامشخص")}</span>
+          <span><b>IP:</b> <code>${escapeHTML(v.last_ip||"ثبت نشده")}</code></span>
+          <span><b>تعداد بازدید:</b> ${Number(v.visit_count||1)}</span>
+          <span><b>آخرین فعالیت:</b> ${formatDate(v.last_seen_at)}</span>
+        </div>
+        ${v.is_suspended&&v.suspension_reason?`<p class="visitor-reason">دلیل تعلیق: ${escapeHTML(v.suspension_reason)}</p>`:""}
+        <div class="visitor-actions"><button class="${v.is_suspended?"":"danger"} visitor-toggle" data-id="${v.id}" data-suspended="${v.is_suspended}"><i class="fa-solid ${v.is_suspended?"fa-unlock":"fa-ban"}"></i>${v.is_suspended?"رفع تعلیق":"تعلیق بازدیدکننده"}</button></div>
+      </article>`).join(""):`<div class="empty-state">بازدیدکننده‌ای با این مشخصات پیدا نشد.</div>`;
+  }
+  async function loadVisitors() {
+    if(!$("visitorList")) return;
+    $("visitorList").innerHTML='<div class="loading-state">در حال دریافت بازدیدکنندگان...</div>';
+    const {data,error}=await db().from("classroom_visitors").select("*").order("last_seen_at",{ascending:false}).limit(1000);
+    if(error){console.error(error);$("visitorList").innerHTML='<div class="empty-state">دریافت اطلاعات ناموفق بود. دسترسی RLS و جدول classroom_visitors را بررسی کن.</div>';return;}
+    allVisitors=data||[];renderVisitors();
+  }
+  $("visitorSearch").addEventListener("input",renderVisitors);
+  $("refreshVisitors").addEventListener("click",loadVisitors);
+  $("visitorList").addEventListener("click",async e=>{
+    const button=e.target.closest(".visitor-toggle");if(!button)return;
+    const row=allVisitors.find(v=>String(v.id)===button.dataset.id);if(!row)return;
+    const suspend=!row.is_suspended;
+    const reason=suspend?prompt("دلیل تعلیق را وارد کن (اختیاری):",""):null;
+    if(suspend&&reason===null)return;
+    if(!confirm(suspend?`دسترسی «${row.visitor_name}» تعلیق شود؟`:`تعلیق «${row.visitor_name}» برداشته شود؟`))return;
+    const values=suspend?{is_suspended:true,suspension_reason:(reason||"").trim()||null,suspended_at:new Date().toISOString(),updated_at:new Date().toISOString()}:{is_suspended:false,suspension_reason:null,suspended_at:null,updated_at:new Date().toISOString()};
+    const {error}=await db().from("classroom_visitors").update(values).eq("id",row.id);
+    if(error){toast(error.message||"تغییر وضعیت انجام نشد.",true);return;}
+    toast(suspend?"بازدیدکننده تعلیق شد.":"دسترسی بازدیدکننده فعال شد.");await loadVisitors();
   });
 
   async function loadMaintenance() {
