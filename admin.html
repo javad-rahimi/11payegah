@@ -40,6 +40,7 @@
         <button class="nav-item" data-view="files"><i class="fa-regular fa-folder-open"></i><span>مدیریت فایل‌ها</span><b class="nav-count" id="fileNavCount">0</b></button>
         <button class="nav-item" data-view="knowledge"><i class="fa-solid fa-database"></i><span>پایگاه دانش</span><b class="nav-count" id="knowledgeNavCount">0</b></button>
         <button class="nav-item" data-view="feedback"><i class="fa-regular fa-thumbs-up"></i><span>بازخورد کاربران</span><b class="nav-count" id="feedbackNavCount">0</b></button>
+        <button class="nav-item" data-view="visitors"><i class="fa-solid fa-users"></i><span>مدیریت بازدیدکنندگان</span><b class="nav-count" id="visitorNavCount">0</b></button>
       </nav>
       <div class="sidebar-note"><i class="fa-solid fa-shield-halved"></i><span>اتصال امن به Supabase<br>دسترسی بر اساس حساب مدیر</span></div>
       <button class="logout-button" id="logoutButton"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>خروج از حساب</span></button>
@@ -107,6 +108,12 @@
         <div class="feedback-list" id="feedbackList"><div class="loading-state">در حال دریافت بازخوردها...</div></div>
       </section>
 
+      <section class="view" id="visitorsView">
+        <div class="section-intro"><div><span class="eyebrow">VISITOR CONTROL</span><h2>مدیریت بازدیدکنندگان</h2><p>اطلاعات فنی مرورگرهایی که از سایت استفاده کرده‌اند و وضعیت دسترسی آن‌ها.</p></div><button class="primary-button" id="refreshVisitors"><i class="fa-solid fa-rotate"></i> بروزرسانی</button></div>
+        <div class="visitor-notice"><i class="fa-solid fa-circle-info"></i><span>شناسه بازدیدکننده در مرورگر ذخیره می‌شود؛ با پاک‌کردن اطلاعات مرورگر یا استفاده از دستگاه دیگر ممکن است شناسه جدید ساخته شود. IP نیز در صورت ارائه توسط درگاه شبکه ثبت می‌شود.</span></div>
+        <div class="files-toolbar"><div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="visitorSearch" type="search" placeholder="جست‌وجو در نام، شناسه، IP یا مرورگر..."></div><span id="visitorsTotal">در حال دریافت...</span></div>
+        <div class="visitor-list" id="visitorList"><div class="loading-state">در حال دریافت بازدیدکنندگان...</div></div>
+      </section>
       <footer class="admin-footer"><span>11 PAYGAH ADMIN</span><span>ساخته‌شده برای مدیریت ساده‌تر کلاس <i class="fa-solid fa-heart"></i></span></footer>
     </main>
   </div>
