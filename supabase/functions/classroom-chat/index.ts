@@ -46,6 +46,64 @@ async function enforceNameHourlyQuota(visitorName: string) {
   return await response.json();
 }
 
+
+function parseVisitorAgent(ua: string) {
+  const value = ua || "";
+  const browser = /Edg\//.test(value) ? "Edge" : /OPR\//.test(value) ? "Opera" :
+    /Firefox\//.test(value) ? "Firefox" : /Chrome\//.test(value) ? "Chrome" :
+    /Safari\//.test(value) ? "Safari" : "نامشخص";
+  const operatingSystem = /Windows NT/.test(value) ? "Windows" :
+    /Android/.test(value) ? "Android" : /iPhone|iPad|iPod/.test(value) ? "iOS" :
+    /Mac OS X/.test(value) ? "macOS" : /Linux/.test(value) ? "Linux" : "نامشخص";
+  const deviceType = /iPad|Tablet/.test(value) ? "تبلت" :
+    /Mobile|Android|iPhone|iPod/.test(value) ? "موبایل" : "رایانه";
+  return { browser, operatingSystem, deviceType };
+}
+
+async function registerAndCheckVisitor(
+  supabaseUrl: string, serviceRoleKey: string, visitorId: string,
+  visitorName: string, req: Request, isNewVisit: boolean
+) {
+  if (!visitorId || visitorId.length < 8 || visitorId.length > 100) {
+    throw new Error("شناسه مرورگر معتبر نیست.");
+  }
+  const headers = { apikey: serviceRoleKey, Authorization: `Bearer ${serviceRoleKey}` };
+  const lookup = await fetch(
+    `${supabaseUrl}/rest/v1/classroom_visitors?visitor_id=eq.${encodeURIComponent(visitorId)}&select=is_suspended,visit_count`,
+    { headers }
+  );
+  if (!lookup.ok) throw new Error("Visitor lookup failed: " + await lookup.text());
+  const existing = (await lookup.json())?.[0] ?? null;
+  if (existing?.is_suspended) return { suspended: true };
+
+  const ua = (req.headers.get("user-agent") || "").slice(0, 1000);
+  const parsed = parseVisitorAgent(ua);
+  const forwarded = req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "";
+  const ip = forwarded.split(",")[0].trim();
+  const payload: Record<string, unknown> = {
+    visitor_id: visitorId,
+    visitor_name: visitorName,
+    device_type: parsed.deviceType,
+    operating_system: parsed.operatingSystem,
+    browser: parsed.browser,
+    user_agent: ua,
+    last_seen_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+    visit_count: existing ? Number(existing.visit_count || 1) + (isNewVisit ? 1 : 0) : 1,
+  };
+  if (ip && /^[0-9a-fA-F:.]+$/.test(ip)) payload.last_ip = ip;
+  const save = await fetch(
+    `${supabaseUrl}/rest/v1/classroom_visitors?on_conflict=visitor_id`,
+    {
+      method: "POST",
+      headers: { ...headers, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: JSON.stringify(payload),
+    }
+  );
+  if (!save.ok) throw new Error("Visitor registration failed: " + await save.text());
+  return { suspended: false };
+}
+
 function tehranDateParts(date = new Date()) {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit",
@@ -217,6 +275,8 @@ Deno.serve(async (req) => {
     const {
       message,
       visitorName = "دانش‌آموز",
+      visitorId = "",
+      isNewVisit = false,
       history = [],
     } = body ?? {};
     if (typeof message !== "string" || !message.trim()) return json({ error: "پیام خالی است." }, 400);
@@ -241,7 +301,15 @@ Deno.serve(async (req) => {
       return json({ error: "نام واردشده معتبر نیست." }, 400);
     }
 
-    // Limit is keyed by normalized visitor name, not browser, cookie, device, or IP.
+    const visitorStatus = await registerAndCheckVisitor(
+      supabaseUrl, serviceRoleKey, String(visitorId || ""),
+      safeVisitorName, req, isNewVisit === true
+    );
+    if (visitorStatus.suspended) {
+      return json({ error: "دسترسی این مرورگر توسط مدیر سایت تعلیق شده است.", code: "VISITOR_SUSPENDED" }, 403);
+    }
+
+    // Limit is keyed by normalized visitor name.
     const quota = await enforceNameHourlyQuota(safeVisitorName);
     if (!quota?.allowed) {
       return json({
