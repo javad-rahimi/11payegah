@@ -684,6 +684,8 @@ async function sendMessage() {
             body: JSON.stringify({
                 message: text,
                 visitorName,
+                visitorId,
+                isNewVisit: !sessionStorage.getItem("classroom_visit_registered"),
                 history: chatHistory.slice(-10)
             })
         });
@@ -702,6 +704,9 @@ async function sendMessage() {
                 applyQuotaLock(Number(result.retry_after_seconds || 3600) * 1000);
                 return;
             }
+            if (response.status === 403 && result.code === "VISITOR_SUSPENDED") {
+                throw new Error(result.error || "دسترسی این مرورگر توسط مدیر سایت تعلیق شده است.");
+            }
             if (response.status === 401 || response.status === 403) {
                 throw new Error("دسترسی به تابع برقرار نشد. گزینه Verify JWT تابع classroom-chat را در Supabase بررسی کن.");
             }
@@ -712,6 +717,7 @@ async function sendMessage() {
             );
         }
 
+        sessionStorage.setItem("classroom_visit_registered", "1");
         const answer = (result.reply || result.answer || "پاسخی دریافت نشد.").trim();
         renderAssistantMessage(pending, answer);
         chatHistory.push(
