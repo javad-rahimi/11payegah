@@ -148,6 +148,7 @@ function addMessage(text, type) {
 
     // Show a single animated dot while the assistant is preparing its reply.
     if (type === "bot" && text === "در حال بررسی اطلاعات کلاس...") {
+        message.classList.add("typing-only");
         const indicator = document.createElement("span");
         indicator.className = "typing-indicator";
         indicator.setAttribute("role", "status");
@@ -243,6 +244,7 @@ messages.addEventListener("click", async event => {
 function renderAssistantMessage(element, content) {
     const value = String(content || "").trim();
     const feedbackControls = element.querySelector(".message-feedback");
+    element.classList.remove("typing-only");
     element.dataset.messageContent = value;
     feedbackControls?.classList.remove("feedback-pending");
 
