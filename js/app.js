@@ -145,7 +145,17 @@ function addMessage(text, type) {
     message.dataset.messageId = createLocalId();
     message.dataset.messageType = type;
     message.dataset.messageContent = String(text || "");
-    message.textContent = text;
+
+    // Show a single animated dot while the assistant is preparing its reply.
+    if (type === "bot" && text === "در حال بررسی اطلاعات کلاس...") {
+        const indicator = document.createElement("span");
+        indicator.className = "typing-indicator";
+        indicator.setAttribute("role", "status");
+        indicator.setAttribute("aria-label", "در حال دریافت پاسخ");
+        message.appendChild(indicator);
+    } else {
+        message.textContent = text;
+    }
 
     const feedback = document.createElement("div");
     feedback.className = "message-feedback";
