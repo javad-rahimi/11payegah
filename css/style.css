@@ -2789,3 +2789,33 @@ body.dark .header-description{color:#d7e0eb}
         aspect-ratio: 1 / 1;
     }
 }
+
+/* Single animated assistant typing dot */
+.typing-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    vertical-align: middle;
+    transform-origin: center;
+    animation: classroomTypingPulse 850ms ease-in-out infinite;
+}
+
+@keyframes classroomTypingPulse {
+    0%, 100% {
+        transform: scale(.62);
+        opacity: .68;
+    }
+    50% {
+        transform: scale(1.18);
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .typing-indicator {
+        animation: none;
+        transform: scale(1);
+    }
+}
