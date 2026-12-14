@@ -2819,3 +2819,29 @@ body.dark .header-description{color:#d7e0eb}
         transform: scale(1);
     }
 }
+
+
+/* The pending assistant indicator is a bare dot, not a chat bubble. */
+.message.bot.typing-only {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-end;
+    width: 10px;
+    min-width: 10px;
+    max-width: none;
+    min-height: 10px;
+    height: 10px;
+    margin: 0;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    line-height: 1;
+    overflow: visible;
+}
+
+.message.bot.typing-only .message-feedback {
+    display: none !important;
+}
